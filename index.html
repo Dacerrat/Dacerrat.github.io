@@ -64,6 +64,11 @@
   nav.links a{text-decoration:none;position:relative}
   nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--brick);transition:right .25s}
   nav.links a:hover{color:var(--ink)} nav.links a:hover::after{right:0}
+  .top-actions{display:flex;align-items:center;gap:12px}
+  .lang{display:inline-flex;padding:3px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500}
+  .lang span{padding:5px 10px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+  .lang span.on{background:var(--ink);color:var(--paper)}
+  .lang:hover span:not(.on){color:var(--ink)}
 
   /* hero */
   .hero{padding:84px 0 80px}
@@ -178,7 +183,7 @@
   .path{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:36px}
   .timeline{list-style:none;margin:0;padding:44px 0 0;position:relative}
   .timeline::before{content:"";position:absolute;left:9px;top:14px;bottom:8px;width:2px;background:var(--line)}
-  .timeline::after{content:"▲ Hoy";position:absolute;left:10px;top:0;transform:translateX(-50%);background:var(--brick);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;line-height:1;padding:6px 12px 6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 0 0 5px var(--paper)}
+  .timeline::after{content:"▲ " attr(data-now);position:absolute;left:10px;top:0;transform:translateX(-50%);background:var(--brick);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;line-height:1;padding:6px 12px 6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 0 0 5px var(--paper)}
   .timeline{margin-left:34px}
   .timeline li{position:relative;padding:0 0 28px 34px}
   .timeline li::before{content:"";position:absolute;left:5px;top:9px;width:10px;height:10px;border-left:2.5px solid var(--brick);border-top:2.5px solid var(--brick);transform:rotate(45deg);background:var(--paper);box-shadow:0 0 0 5px var(--paper)}
@@ -230,6 +235,7 @@
   }
   @media (max-width:560px){
     body{font-size:16px}
+    .hero h1{font-size:clamp(40px,12.5vw,58px)}
     .mc-grid,.vids{grid-template-columns:1fr}
     .vids .vid:nth-child(n+3){display:none}
     .shot{flex-basis:62%}
@@ -255,7 +261,10 @@
       <a href="#3d">3D</a>
       <a href="#trayectoria">Trayectoria</a>
     </nav>
-    <a class="btn small" href="cv-daniel-cerrato.pdf" download="CV-Daniel-Cerrato.pdf">Descargar CV</a>
+    <div class="top-actions">
+      <button class="lang" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><span data-l="en">EN</span></button>
+      <a class="btn small" href="cv-daniel-cerrato.pdf" download="CV-Daniel-Cerrato.pdf">Descargar CV</a>
+    </div>
   </div>
 </header>
 
@@ -461,19 +470,117 @@
   }), {threshold:.12});
   document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 
+  // ---------- ES / EN ----------
+  const EN = {
+    'Vídeos':'Videos', 'Con IA':'With AI', 'Trayectoria':'Background', 'Descargar CV':'Download CV',
+    'Hago apps y las llevo <span class="hl">hasta Google Play</span>.':'I build apps and take them <span class="hl">all the way to Google Play</span>.',
+    'Llevo 8 meses construyendo MemeCoop, mi app Android: producto, desarrollo con Claude Code, backend en Firebase, publicación y marketing con vídeos que ya suman más de 150.000 visualizaciones.':'For 8 months I have been building MemeCoop, my Android app: product, development with Claude Code, a Firebase backend, publishing, and marketing with videos that have passed 150,000 views.',
+    'Escríbeme':'Email me',
+    '8 meses':'8 months', 'construyendo MemeCoop':'building MemeCoop', 'visualizaciones de mis vídeos':'views on my videos',
+    'publicada en Google Play':'published on Google Play', '3 meses':'3 months', 'en un equipo internacional en Italia':'in an international team in Italy',
+    'Un juego de memes para grupos de amigos: eliges plantilla, escribes tu meme, lo publicas y compites por puntos. La desarrollo con Claude Code bajo mi dirección, y todo lo que hay alrededor también lo llevo yo.':'A meme game for groups of friends: pick a template, write your meme, post it and compete for points. I develop it with Claude Code under my direction, and I run everything around it too.',
+    'Producto':'Product', 'De la idea a la tienda':'From idea to store',
+    'Concepto, diseño de cada pantalla, beta testing con usuarios y publicación en producción en Google Play.':'Concept, design of every screen, beta testing with users and production release on Google Play.',
+    'Técnica':'Tech', 'Kotlin y Firebase':'Kotlin and Firebase',
+    'App Android nativa con Firebase como backend y Room para los datos en el móvil.':'Native Android app with Firebase as the backend and Room for on-device data.',
+    'Negocio':'Business', 'Monetización':'Monetisation',
+    'Anuncios con AdMob integrados en la app y una web propia, memecoop.app.':'AdMob ads built into the app, plus its own website, memecoop.app.',
+    'Crecimiento':'Growth',
+    'Estrategia en redes y una serie de vídeos animados que yo mismo produzco. Más abajo.':'Social media strategy and an animated video series I produce myself. More below.',
+    'Android nativo':'Native Android', 'Probarla en Google Play':'Try it on Google Play',
+    'Una serie de animación hecha con código':'An animated series made with code',
+    'Para dar a conocer MemeCoop monté con Claude Code un motor que convierte un guion en un sketch animado: dibujos estilo Paint, sonido sintetizado y memes reales del catálogo de la app.':'To promote MemeCoop I built, with Claude Code, an engine that turns a script into an animated sketch: Paint-style drawings, synthesised sound and real memes from the app’s catalogue.',
+    'visualizaciones sumando Instagram, TikTok y YouTube':'views across Instagram, TikTok and YouTube',
+    'Datos de las propias redes · más de 50 episodios · 27/11/2026':'Platform data · 50+ episodes · 27 Nov 2026',
+    'La IA propone premisas, las puntúo y elijo una.':'AI suggests premises; I score them and pick one.',
+    'Guion':'Script', 'Segundo a segundo: qué pasa y qué dice cada uno.':'Second by second: what happens and who says what.',
+    'Un storyboard escrito con planos, tiempos y textos.':'A written storyboard with shots, timings and on-screen text.',
+    'Episodio':'Episode', 'Claude Code lo traduce a un JSON que el motor sabe dibujar.':'Claude Code turns it into JSON the engine knows how to draw.',
+    'El motor valida los tiempos de lectura y genera el MP4.':'The engine checks reading times and renders the MP4.',
+    'Publicar y medir':'Publish and measure', 'Sale en las tres redes y miro qué funciona para el siguiente.':'It goes out on all three networks and I check what works for the next one.',
+    '25.100 visualizaciones':'25,100 views', '9.000 visualizaciones':'9,000 views', '8.900 visualizaciones':'8,900 views',
+    'Ver más en TikTok @memecoop':'More on TikTok @memecoop',
+    'Cuando a tu amiga le van las red flags':'When your friend is into red flags (in Spanish)',
+    'Red flags de las empresas modernas':'Red flags of modern companies (in Spanish)',
+    'POV: queda la última croqueta':'POV: one croqueta left (in Spanish)',
+    'Claude Code escribe rápido. Yo me aseguro de que sea lo correcto.':'Claude Code writes fast. I make sure it’s right.',
+    'Uso Claude Code y Gemini a diario. Lo que no delego es decidir qué se construye, explicarlo bien, leer y probar lo que sale, y no publicar nada que no entienda.':'I use Claude Code and Gemini every day. What I don’t delegate: deciding what gets built, explaining it well, reading and testing what comes out, and never shipping anything I don’t understand.',
+    'Defino':'Define', 'Qué problema resolvemos, para quién y cómo sabré que funciona.':'What problem we’re solving, for whom, and how I’ll know it works.',
+    'Encargo':'Delegate', 'Parto el trabajo en tareas concretas y doy a la IA el contexto que necesita.':'I split the work into concrete tasks and give the AI the context it needs.',
+    'Reviso':'Review', 'Leo el código, lo pruebo en el móvil y corrijo lo que no cumple.':'I read the code, test it on the phone and fix whatever falls short.',
+    'Publico y aprendo':'Ship and learn', 'Lo pongo en manos de gente real, miro qué pasa y vuelvo a empezar.':'I put it in real people’s hands, see what happens and go again.',
+    'Necesito crear cosas':'I need to make things',
+    'Modelo, animo y renderizo en Blender desde 2020, y vendo modelos 3D para impresión en Cults3D. Esa parte creativa es la que pongo en el diseño de MemeCoop y en sus vídeos.':'I’ve been modelling, animating and rendering in Blender since 2020, and I sell 3D-printable models on Cults3D. That creative side is what I bring to MemeCoop’s design and videos.',
+    'Tarro de miel':'Honey jar', 'Campanillas de viento':'Wind chimes', 'Habitación liminal':'Liminal room', 'Reliquia · animación':'Relic · animation',
+    'Experiencia y formación':'Experience and education',
+    'Mar 2026 – hoy':'Mar 2026 – today', 'Fundador y desarrollador · MemeCoop':'Founder and developer · MemeCoop',
+    'App Android en Google Play: producto, desarrollo con Claude Code, Firebase, AdMob y marketing.':'Android app on Google Play: product, development with Claude Code, Firebase, AdMob and marketing.',
+    'Full Stack Developer en prácticas · UPtek SpA':'Full Stack Developer Intern · UPtek SpA',
+    'Reggio Emilia, Italia (Erasmus+). Reproductores multimedia para cartelería digital y kioscos con Qt, Python, Kotlin y AWS, trabajando en inglés.':'Reggio Emilia, Italy (Erasmus+). Media players for digital signage and kiosks with Qt, Python, Kotlin and AWS, working in English.',
+    'Cajero · Hiper Usera':'Cashier · Hiper Usera',
+    'Atención al cliente en caja, cobros, devoluciones y cuadre diario de caja.':'Customer service at the till, payments, returns and daily cash reconciliation.',
+    'Grado Superior en DAM · IES Lázaro Cárdenas':'Higher VET Diploma in App Development · IES Lázaro Cárdenas',
+    'Java, Kotlin, POO, arquitectura de software, bases de datos, desarrollo web y Odoo.':'Java, Kotlin, OOP, software architecture, databases, web development and Odoo.',
+    'Formación en software · 42 Madrid':'Software training · 42 Madrid',
+    'Programación en C por proyectos, peer-to-peer y autodidacta.':'Project-based C programming, peer-to-peer and self-directed.',
+    'Lenguajes':'Programming', 'Plataformas y herramientas':'Platforms and tools', 'IA':'AI', 'Diseño':'Design', 'Dirección creativa':'Creative direction',
+    'Idiomas':'Languages', 'Español':'Spanish', 'Nativo':'Native', 'Inglés':'English', 'Avanzado':'Advanced',
+    'Francés':'French', 'Intermedio':'Intermediate', 'Italiano':'Italian', 'Básico':'Basic',
+    '¿Hablamos?':'Let’s talk',
+    'Me incorporo de inmediato. Si buscas a alguien junior que ya sabe lo que es sacar un producto adelante, escríbeme.':'I can start right away. If you’re looking for a junior who already knows what it takes to ship a product, get in touch.',
+    'CV en PDF':'CV (PDF)', 'Cerrar ✕':'Close ✕'
+  };
+  const EN_ATTR = {
+    'Reproducir: Cuando a tu amiga le van las red flags':'Play: When your friend loves red flags',
+    'Reproducir: Red flags de las empresas modernas':'Play: Red flags of modern companies',
+    'Reproducir: POV, queda la última croqueta':'Play: POV, one croqueta left'
+  };
+  const tr = [];
+  document.querySelectorAll('h2,h3,p,b,span,a,small,li,button').forEach(el => {
+    const k = el.innerHTML.trim();
+    if (EN[k]) tr.push([el, k]);
+  });
+  const trA = [];
+  document.querySelectorAll('[aria-label]').forEach(el => { const k = el.getAttribute('aria-label'); if (EN_ATTR[k]) trA.push([el, k]); });
+  const tl = document.querySelector('.timeline');
+  const toggle = document.querySelector('.lang');
+  let lang = 'es';
+  const setLang = l => {
+    lang = l;
+    document.documentElement.lang = l;
+    tr.forEach(([el, k]) => { if (true) el.innerHTML = l === 'en' ? EN[k] : k; });
+    trA.forEach(([el, k]) => el.setAttribute('aria-label', l === 'en' ? EN_ATTR[k] : k));
+    tl.dataset.now = l === 'en' ? 'Today' : 'Hoy';
+    document.title = l === 'en' ? 'Daniel Cerrato · Cross-platform developer' : 'Daniel Cerrato · Desarrollador multiplataforma';
+    document.querySelectorAll('a[href^="cv-daniel"]').forEach(a => {
+      a.href = l === 'en' ? 'cv-daniel-cerrato-en.pdf' : 'cv-daniel-cerrato.pdf';
+      a.setAttribute('download', l === 'en' ? 'CV-Daniel-Cerrato-EN.pdf' : 'CV-Daniel-Cerrato.pdf');
+    });
+    toggle.querySelectorAll('span').forEach(s => s.classList.toggle('on', s.dataset.l === l));
+    document.querySelectorAll('[data-count]').forEach(el => { if (el.dataset.done) show(el, +el.dataset.count); });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  toggle.addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
+
   // count-up numbers
-  const fmt = n => n.toLocaleString('es-ES');
+  const fmt = n => n.toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES');
   const show = (el, v) => el.textContent = el.dataset.prefix === '+' ? '+' + Math.floor(v/1000) + 'k' : fmt(v);
   const co = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target, end = +el.dataset.count;
     co.unobserve(el);
-    if (reduce) return show(el, end);
+    if (reduce){ el.dataset.done = 1; return show(el, end); }
     const t0 = performance.now(), dur = 1400;
-    const step = t => { const p = Math.min(1, (t - t0) / dur); show(el, Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+    const step = t => { const p = Math.min(1, (t - t0) / dur); show(el, Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); else el.dataset.done = 1; };
     requestAnimationFrame(step);
   }), {threshold:.6});
   document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+
+  // initial language: ?lang=, then saved choice, then browser language
+  let start = new URLSearchParams(location.search).get('lang');
+  if (start !== 'es' && start !== 'en'){ try { start = localStorage.getItem('lang'); } catch (e) { start = null; } }
+  if (start !== 'es' && start !== 'en') start = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  setLang(start);
 
   // YouTube: load the player only on click
   document.querySelectorAll('.player').forEach(b => b.addEventListener('click', () => {
